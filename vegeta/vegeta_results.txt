@@ -1,0 +1,124 @@
+=== vegeta: service=php, n=5, url=https://se.ifmo.ru/~t228350/fib/?n=5 ===
+Requests      [total, rate, throughput]         600, 20.03, 20.03
+Duration      [total, attack, wait]             29.961s, 29.95s, 11.081ms
+Latencies     [min, mean, 50, 90, 95, 99, max]  9.107ms, 14.015ms, 11.735ms, 13.502ms, 17.123ms, 70.811ms, 291.109ms
+Bytes In      [total, mean]                     27282, 45.47
+Bytes Out     [total, mean]                     0, 0.00
+Success       [ratio]                           100.00%
+Status Codes  [code:count]                      200:600  
+Error Set:
+
+=== vegeta: service=node, n=5, url=https://d5d66jnup3jc4l3m64r8.apigw.yandexcloud.net/?n=5 ===
+Requests      [total, rate, throughput]         600, 20.03, 20.00
+Duration      [total, attack, wait]             29.999s, 29.95s, 48.997ms
+Latencies     [min, mean, 50, 90, 95, 99, max]  40.007ms, 54.424ms, 50.013ms, 69.4ms, 81.597ms, 136.537ms, 218.961ms
+Bytes In      [total, mean]                     27619, 46.03
+Bytes Out     [total, mean]                     0, 0.00
+Success       [ratio]                           100.00%
+Status Codes  [code:count]                      200:600  
+Error Set:
+
+=== vegeta: service=php, n=10, url=https://se.ifmo.ru/~t228350/fib/?n=10 ===
+Requests      [total, rate, throughput]         600, 20.03, 20.03
+Duration      [total, attack, wait]             29.962s, 29.95s, 11.805ms
+Latencies     [min, mean, 50, 90, 95, 99, max]  9.102ms, 15.923ms, 11.762ms, 13.904ms, 19.376ms, 121.993ms, 389.185ms
+Bytes In      [total, mean]                     30000, 50.00
+Bytes Out     [total, mean]                     0, 0.00
+Success       [ratio]                           100.00%
+Status Codes  [code:count]                      200:600  
+Error Set:
+
+=== vegeta: service=node, n=10, url=https://d5d66jnup3jc4l3m64r8.apigw.yandexcloud.net/?n=10 ===
+Requests      [total, rate, throughput]         600, 20.03, 20.00
+Duration      [total, attack, wait]             30.001s, 29.95s, 51.214ms
+Latencies     [min, mean, 50, 90, 95, 99, max]  48.022ms, 63.857ms, 60.094ms, 77.277ms, 90.367ms, 118.364ms, 296.127ms
+Bytes In      [total, mean]                     28917, 48.20
+Bytes Out     [total, mean]                     0, 0.00
+Success       [ratio]                           100.00%
+Status Codes  [code:count]                      200:600  
+Error Set:
+
+=== vegeta: service=php, n=20, url=https://se.ifmo.ru/~t228350/fib/?n=20 ===
+Requests      [total, rate, throughput]         600, 20.03, 20.02
+Duration      [total, attack, wait]             29.963s, 29.95s, 12.72ms
+Latencies     [min, mean, 50, 90, 95, 99, max]  9.974ms, 14.413ms, 12.725ms, 14.964ms, 19.137ms, 70.366ms, 119.521ms
+Bytes In      [total, mean]                     31193, 51.99
+Bytes Out     [total, mean]                     0, 0.00
+Success       [ratio]                           100.00%
+Status Codes  [code:count]                      200:600  
+Error Set:
+
+=== vegeta: service=node, n=20, url=https://d5d66jnup3jc4l3m64r8.apigw.yandexcloud.net/?n=20 ===
+Requests      [total, rate, throughput]         600, 20.03, 19.99
+Duration      [total, attack, wait]             30.008s, 29.95s, 58.934ms
+Latencies     [min, mean, 50, 90, 95, 99, max]  37.117ms, 54.361ms, 45.469ms, 69.575ms, 86.162ms, 269.929ms, 381.405ms
+Bytes In      [total, mean]                     31787, 52.98
+Bytes Out     [total, mean]                     0, 0.00
+Success       [ratio]                           100.00%
+Status Codes  [code:count]                      200:600  
+Error Set:
+
+=== vegeta: service=php, n=25, url=https://se.ifmo.ru/~t228350/fib/?n=25 ===
+Requests      [total, rate, throughput]         600, 20.03, 20.02
+Duration      [total, attack, wait]             29.973s, 29.95s, 23.291ms
+Latencies     [min, mean, 50, 90, 95, 99, max]  21.16ms, 25.116ms, 23.648ms, 26.07ms, 30.709ms, 78.187ms, 115.298ms
+Bytes In      [total, mean]                     32343, 53.91
+Bytes Out     [total, mean]                     0, 0.00
+Success       [ratio]                           100.00%
+Status Codes  [code:count]                      200:600  
+Error Set:
+
+=== vegeta: service=node, n=25, url=https://d5d66jnup3jc4l3m64r8.apigw.yandexcloud.net/?n=25 ===
+Requests      [total, rate, throughput]         600, 20.03, 20.00
+Duration      [total, attack, wait]             29.999s, 29.949s, 49.616ms
+Latencies     [min, mean, 50, 90, 95, 99, max]  39.291ms, 56.019ms, 49.887ms, 67.579ms, 83.953ms, 185.874ms, 413.267ms
+Bytes In      [total, mean]                     32352, 53.92
+Bytes Out     [total, mean]                     0, 0.00
+Success       [ratio]                           100.00%
+Status Codes  [code:count]                      200:600  
+Error Set:
+
+=== vegeta: service=php, n=30, url=https://se.ifmo.ru/~t228350/fib/?n=30 ===
+Requests      [total, rate, throughput]         600, 20.03, 19.94
+Duration      [total, attack, wait]             30.097s, 29.949s, 147.789ms
+Latencies     [min, mean, 50, 90, 95, 99, max]  144.225ms, 150.175ms, 146.655ms, 155.324ms, 170.795ms, 211.391ms, 235.469ms
+Bytes In      [total, mean]                     33533, 55.89
+Bytes Out     [total, mean]                     0, 0.00
+Success       [ratio]                           100.00%
+Status Codes  [code:count]                      200:600  
+Error Set:
+
+=== vegeta: service=node, n=30, url=https://d5d66jnup3jc4l3m64r8.apigw.yandexcloud.net/?n=30 ===
+Requests      [total, rate, throughput]         600, 20.03, 19.99
+Duration      [total, attack, wait]             30.017s, 29.949s, 67.75ms
+Latencies     [min, mean, 50, 90, 95, 99, max]  55.625ms, 70.999ms, 64.6ms, 82.16ms, 90.035ms, 157.12ms, 1.249s
+Bytes In      [total, mean]                     33519, 55.87
+Bytes Out     [total, mean]                     0, 0.00
+Success       [ratio]                           100.00%
+Status Codes  [code:count]                      200:600  
+Error Set:
+
+=== vegeta: service=php, n=35, url=https://se.ifmo.ru/~t228350/fib/?n=35 ===
+Requests      [total, rate, throughput]         600, 20.03, 0.72
+Duration      [total, attack, wait]             58.55s, 29.95s, 28.6s
+Latencies     [min, mean, 50, 90, 95, 99, max]  4.193ms, 22.752s, 30.001s, 30.001s, 30.001s, 30.001s, 30.003s
+Bytes In      [total, mean]                     22554, 37.59
+Bytes Out     [total, mean]                     0, 0.00
+Success       [ratio]                           7.00%
+Status Codes  [code:count]                      0:430  200:42  502:128  
+Error Set:
+502 Bad Gateway
+Get "https://se.ifmo.ru/~t228350/fib/?n=35": net/http: request canceled (Client.Timeout exceeded while awaiting headers)
+Get "https://se.ifmo.ru/~t228350/fib/?n=35": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+Get "https://se.ifmo.ru/~t228350/fib/?n=35": context deadline exceeded
+
+=== vegeta: service=node, n=35, url=https://d5d66jnup3jc4l3m64r8.apigw.yandexcloud.net/?n=35 ===
+Requests      [total, rate, throughput]         600, 20.03, 19.76
+Duration      [total, attack, wait]             30.364s, 29.951s, 413.231ms
+Latencies     [min, mean, 50, 90, 95, 99, max]  213.383ms, 311.705ms, 283.363ms, 359.006ms, 433.576ms, 1.036s, 1.347s
+Bytes In      [total, mean]                     34725, 57.88
+Bytes Out     [total, mean]                     0, 0.00
+Success       [ratio]                           100.00%
+Status Codes  [code:count]                      200:600  
+Error Set:
+

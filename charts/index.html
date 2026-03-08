@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Нагрузочное тестирование</title>
+	<script src="https://cdn.plot.ly/plotly-2.35.0.min.js"></script>
+	<style>
+		body 
+		{ 
+			max-width: 960px; 
+			margin: 0 auto; 
+			padding: 20px; 
+			font-family: sans-serif; 
+		}
+		.row 
+		{ 
+			display: grid; 
+			grid-template-columns: 1fr 1fr; 
+			gap: 16px; 
+		}
+		.grid 
+		{ 
+			display: grid; 
+			grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); 
+			gap: 12px; 
+		}
+		table 
+		{ 
+			border-collapse: collapse; 
+			width: 100%; 
+			margin: 8px 0; 
+		}
+		th, td 
+		{ 
+			border: 1px solid #ddd; 
+			padding: 4px 8px; 
+			text-align: right; 
+		}
+		th 
+		{
+			background: #f5f5f5; 
+		}
+		td:first-child 
+		{ 
+			text-align: left; 
+		}
+	</style>
+</head>
+<body>
+	<h1>PHP (ИТМО) vs Node.js (Яндекс)</h1>
+	<p>Два сервиса возвращают n-е число Фибоначчи. Тестировалось при n = 5, 10, 15, 20, 25, 30, 35:</p>
+	<ul>
+		<li><b>vegeta</b> — 20 req/s, 30 с</li>
+		<li><b>locust</b> — 25 юзеров, ramp-up 5/с, 2 мин</li>
+		<li><b>k6</b> — от 5 до 50 юзеров, 4 мин</li>
+	</ul>
+
+	<h2>Время ответа от n</h2>
+	<div class="row">
+		<div id="avgChart"></div>
+		<div id="p95Chart"></div>
+	</div>
+
+	<h2>Динамика (vegeta, 20 req/s, 30 с)</h2>
+	<div class="grid" id="tsGrid"></div>
+
+	<h2>Нарастание нагрузки (locust)</h2>
+	<div class="row">
+		<div id="rampPhp"></div>
+		<div id="rampNode"></div>
+	</div>
+
+	<h2>k6 ramp-up (n=25)</h2>
+	<div class="row">
+		<div id="k6Php"></div>
+		<div id="k6Node"></div>
+	</div>
+
+	<h2>Результаты</h2>
+	<h3>PHP (ITMO) — avg / p95, мс</h3>
+	<table>
+		<tr><th>n</th><th colspan="2">vegeta</th><th colspan="2">locust</th><th colspan="2">k6</th></tr>
+		<tr><th></th><th>avg</th><th>p95</th><th>avg</th><th>p95</th><th>avg</th><th>p95</th></tr>
+		<tr><td>5</td><td>14</td><td>18</td><td>18</td><td>35</td><td>89</td><td>269</td></tr>
+		<tr><td>10</td><td>36</td><td>50</td><td>19</td><td>22</td><td>86</td><td>283</td></tr>
+		<tr><td>15</td><td>17</td><td>50</td><td>18</td><td>25</td><td>90</td><td>265</td></tr>
+		<tr><td>20</td><td>17</td><td>19</td><td>22</td><td>34</td><td>92</td><td>311</td></tr>
+		<tr><td>25</td><td>25</td><td>30</td><td>35</td><td>46</td><td>117</td><td>357</td></tr>
+		<tr><td>30</td><td>148</td><td>155</td><td>156</td><td>190</td><td>419</td><td>883</td></tr>
+		<tr><td>35</td><td>22782*</td><td>30001*</td><td>1629</td><td>1900</td><td>3560</td><td>6560</td></tr>
+	</table>
+	<p><small>* 94% тайм-аутов</small></p>
+
+	<h3>Node.js (Яндекс) — avg / p95, мс</h3>
+	<table>
+		<tr><th>n</th><th colspan="2">vegeta</th><th colspan="2">locust</th><th colspan="2">k6</th></tr>
+		<tr><th></th><th>avg</th><th>p95</th><th>avg</th><th>p95</th><th>avg</th><th>p95</th></tr>
+		<tr><td>5</td><td>84</td><td>124</td><td>64</td><td>92</td><td>65</td><td>105</td></tr>
+		<tr><td>10</td><td>65</td><td>86</td><td>76</td><td>90</td><td>65</td><td>109</td></tr>
+		<tr><td>15</td><td>66</td><td>88</td><td>68</td><td>96</td><td>64</td><td>102</td></tr>
+		<tr><td>20</td><td>94</td><td>118</td><td>70</td><td>100</td><td>64</td><td>101</td></tr>
+		<tr><td>25</td><td>88</td><td>118</td><td>68</td><td>110</td><td>64</td><td>102</td></tr>
+		<tr><td>30</td><td>83</td><td>120</td><td>105</td><td>140</td><td>84</td><td>130</td></tr>
+		<tr><td>35</td><td>287</td><td>348</td><td>298</td><td>360</td><td>294</td><td>387</td></tr>
+	</table>
+
+	<h2>Выводы</h2>
+	<ol>
+		<li>
+			<b>При n ≤ 25</b>
+			PHP быстрее. Разница вероятно из-за API Gateway Яндекса
+		</li>
+		<li>
+			<b>При n ≥ 30</b> 
+			Node.js быстрее. PHP: 148 мс (n=30), также есть тайм-ауты (n=35). Node: 83 мс и 287 мс.
+			Время PHP растёт экспоненциально — вероятно, менее эффективная реализация.
+		</li>
+		<li>
+			<b>Под нагрузкой</b> 
+			PHP деградирует: n=25 от 25 до 117 мс. Node относительно стабилен.
+		</li>
+		<li>
+			<b>Гипотеза частично подтверждена</b>: Яндекс медленнее при малых n из-за сети,
+			но быстрее при тяжёлых вычислениях и высокой нагрузке.
+		</li>
+	</ol>
+
+	<script src="data.js"></script>
+	<script src="app.js"></script>
+</body>
+</html>

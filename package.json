@@ -1,0 +1,13 @@
+{
+  "name": "interoperability_task_3",
+  "private": true,
+  "scripts": {
+    "k6": "cd k6 && k6 run --out csv=data.csv run.js | tee results.txt",
+    "locust_php": "cd locust && ../.venv/bin/locust -f php_run.py --headless --host=https://se.ifmo.ru --users 25 --spawn-rate 5 --run-time 2m --csv=php_stats",
+    "locust_node": "cd locust && ../.venv/bin/locust -f node_run.py --headless --host=https://d5d66jnup3jc4l3m64r8.apigw.yandexcloud.net --users 25 --spawn-rate 5 --run-time 2m --csv=node_stats",
+    "locust": "npm run locust_php && npm run locust_node",
+    "vegeta": "cd vegeta && bash run.sh | tee vegeta_results.txt",
+    "data": "python3 scripts/export_data.py",
+    "start": "npm run k6 && npm run locust && npm run vegeta && npm run data"
+  }
+}
